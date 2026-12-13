@@ -8,7 +8,8 @@ panels/panel_9slice.png -> NinePatchRect, okraje (patch margin) 12 px na všech 
 pause/            pauza: titulek, dim_overlay (roztáhnout přes obrazovku), náhled
 main_menu/        titulek, panel s tlačítky, náhled
 character_select/ karty postav (selected/idle), zamčená karta, titulek, náhled
-                  classic: Boxy, Al, Bob   |   exe: Al, Robo-Boxy, Dr. Maniac
+                  classic: Boxy, Al, Bob   |   exe: Al, Robo-Boxy, Dr. Maniac (normální podoba)
+                  card_*_taken_exe.png = po dohrání se postava stane .exe a karta se zamkne
 icons/            pause, play, home, restart, back, sound_on/off, settings,
                   šipky, srdce, kroužek, zámek, kurzor, fajfka
 *_preview.png     jen ukázka, jak to poskládat

@@ -12,7 +12,8 @@ TH = {
                  chars=[('boxy-classic','BOXY'),('al-classic','AL'),('bob','BOB')]),
  'exe':     dict(bg=(40,0,0), face=(140,20,20), face2=(90,10,10), dark=(8,0,0), hi=(220,60,60),
                  panel=(25,5,5), panel2=(60,10,10), txt=(230,30,30), txttop=(255,120,120), accent=(255,0,0),
-                 chars=[('al-exe','AL'),('robo-boxy-exe','ROBO-BOXY'),('dr-maniac-exe','DR. MANIAC')]),
+                 chars=[('al-classic','AL'),('robo-boxy','ROBO-BOXY'),('dr-maniac-classic','DR. MANIAC')],
+                 exe_of={'al-classic':'al-exe','robo-boxy':'robo-boxy-exe','dr-maniac-classic':'dr-maniac-exe'}),
 }
 def save(im, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -116,6 +117,14 @@ def char_card(sprite, name, t, exe, selected):
         dim = Image.new('RGBA', im.size, (0,0,0,90 if not exe else 80)); im = Image.alpha_composite(im, dim)
     return im
 
+def taken_card(sprite, name, t):
+    im = char_card(sprite, name, t, True, False)
+    lk = small('lock', t, True).resize((16,16), Image.NEAREST)
+    im.alpha_composite(lk, (im.width-20, 32))
+    tk = text("TAKEN", (255,255,255), (120,0,0), (60,0,0))
+    im.alpha_composite(tk, ((im.width-tk.width)//2, 8))
+    return im
+
 for th, t in TH.items():
     exe = th=='exe'; R=f"{OUT}/{th}"
     save(panel(64,64,t,exe), f"{R}/panels/panel_9slice.png")      # 9-slice: margin 6 px (x2 = 12)
@@ -163,8 +172,12 @@ for th, t in TH.items():
     for i,(spr,name) in enumerate(t['chars']):
         for sel in (True, False):
             save(char_card(spr,name,t,exe,sel), f"{R}/character_select/card_{spr}_{'selected' if sel else 'idle'}.png")
-        card = char_card(spr,name,t,exe,i==0)
-        cs.alpha_composite(card, (40+i*90-(3 if i==0 else 0), 40-(3 if i==0 else 0)))
+        if exe:
+            save(taken_card(t['exe_of'][spr],name,t), f"{R}/character_select/card_{spr}_taken_exe.png")
+        card = char_card(spr,name,t,exe,i==1) if exe else char_card(spr,name,t,exe,i==0)
+        if exe and i==0: card = taken_card(t['exe_of'][spr],name,t)
+        sh = 3 if card.width>56 else 0
+        cs.alpha_composite(card, (40+i*90-sh, 40-sh))
     cs.alpha_composite(small('arrow_left',t,exe),(14,74)); cs.alpha_composite(small('arrow_right',t,exe),(294,74))
     cs.alpha_composite(button(60,18,t,'normal',exe,"BACK"),(40,152)); cs.alpha_composite(button(60,18,t,'hover',exe,"SELECT"),(220,152))
     save(cs, f"{R}/character_select/character_select_preview.png")
