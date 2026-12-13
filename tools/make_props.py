@@ -310,8 +310,10 @@ def render(rows):
     return im.resize((w*2,h*2), Image.NEAREST)
 
 import os
-for zone in ('hillwood','factory','exe'): os.makedirs(f"{OUT}/{zone}", exist_ok=True)
-for name, rows in ART.items():
-    zone = name.split('_')[0]
-    render(rows).save(f"{OUT}/{zone}/{name}.png")
-print(len(ART), "props")
+def main():
+    for zone in ('hillwood','factory','exe'): os.makedirs(f"{OUT}/{zone}", exist_ok=True)
+    for name, rows in ART.items():
+        zone = name.split('_')[0]
+        render(rows).save(f"{OUT}/{zone}/{name}.png")
+    print(len(ART), "props")
+if __name__ == "__main__": main()
